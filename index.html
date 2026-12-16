@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1424">
+  <title>El laboratorio de prompts · Práctica 13 de ASI</title>
+  <meta name="description" content="Cuatro experimentos con ChatGPT y Gemini para crear un examen sobre los Reyes Católicos. Prompts, respuestas, rúbrica y verificación histórica del Grupo 1.">
+  <link rel="icon" href="assets/lab.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="evidencias.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#experimentos">Saltar a los experimentos</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M23 9v7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="graph" viewBox="0 0 24 24"><path d="M4 20v-7m8 7V4m8 16V9" stroke-width="2.7"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M8 5h14M8 12h14M8 19h14M2 5h.5M2 12h.5M2 19h.5" stroke-width="2.2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6m-6 4h6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><img src="assets/lab.svg" alt="" width="34" height="38">ASI <span>2.º DAM</span></a>
+      <nav aria-label="Principal">
+        <a href="#inicio" aria-current="location">Inicio</a>
+        <a href="#experimentos">Experimentos</a>
+        <a href="#comparativa">Comparativa</a>
+        <a href="#verificacion">Verificación</a>
+        <a href="#conclusion">Conclusión</a>
+      </nav>
+      <button class="index" aria-haspopup="dialog"><svg><use href="#menu"/></svg>Índice</button>
+    </div>
+    <div id="progreso"></div>
+  </header>
+  <dialog aria-labelledby="indexTitle">
+    <div class="row"><h2 id="indexTitle">Índice</h2><button class="close" aria-label="Cerrar índice"><svg><use href="#close"/></svg></button></div>
+    <nav aria-label="Índice de apartados">
+      <a href="#inicio">Introducción</a>
+      <a href="#debil">1. Prompt débil</a>
+      <a href="#estructurado">2. Prompt estructurado</a>
+      <a href="#meta">3. Meta-prompt</a>
+      <a href="#gemini">4. Otro asistente · Gemini</a>
+      <a href="#comparativa">5. Comparativa y rúbrica</a>
+      <a href="#verificacion">6. Verificación histórica</a>
+      <a href="#grupo">7. Comprobación del Grupo 1</a>
+      <a href="#conclusion">Conclusión</a>
+      <a href="#uso">Uso de IA y documentación</a>
+    </nav>
+  </dialog>
+  <main>
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap">
+        <div class="portrait" aria-hidden="true">
+          <img src="assets/reyes.webp" width="1536" height="1024" fetchpriority="high" alt="">
+          <svg class="orbit" viewBox="0 0 800 600" fill="none" stroke="#d4aa60">
+            <g stroke-width=".85">
+              <path d="M94 454A318 318 0 1 1 706 454" opacity=".8"/>
+              <path d="M64 410A340 340 0 1 1 736 410" stroke-dasharray="1 9"/>
+              <path d="M110 290A302 302 0 0 1 690 290" stroke-dasharray="1 6" stroke-width="2" opacity=".4"/>
+              <path d="M44 344h56m600 0h92M400 0v93M58 120l110 64m487-12 102-63M65 560l82-61m509 0 78 57" opacity=".6"/>
+              <path d="M76 440 36 333l58-65-19-51 93-33m480-12 83 63-24 44 66 66-26 83" opacity=".35"/>
+            </g>
+            <g fill="#e6c380" stroke="none">
+              <path id="star" d="M96 247q1 20 17 21-16 1-17 21-1-20-17-21 16-1 17-21"/>
+              <use href="#star" x="606" y="-6"/><use href="#star" x="305" y="-222"/>
+              <circle cx="36" cy="333" r="3"/><circle cx="75" cy="217" r="3"/><circle cx="731" cy="235" r="3"/><circle cx="773" cy="345" r="3"/>
+              <circle cx="133" cy="208" r="2"/><circle cx="619" cy="135" r="3"/><circle cx="160" cy="142" r="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="intro">
+          <div class="kicker">Práctica 13 <i></i> Grupo 1</div>
+          <h1 id="titulo">El laboratorio<br><em>de prompts</em></h1>
+          <p>Cuatro experimentos con ChatGPT y Gemini para estudiar cómo influye el prompt en un examen de Historia de España sobre los <strong>Reyes Católicos</strong>.</p>
+          <ul class="spec" aria-label="Requisitos del examen">
+            <li><svg><use href="#clock"/></svg>90 minutos</li>
+            <li><svg><use href="#stack"/></svg>3 partes</li>
+            <li><svg><use href="#cap"/></svg>2.º Bachillerato</li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="#experimentos">Explorar experimentos<svg><use href="#arrow"/></svg></a>
+            <a class="btn" href="#comparativa"><svg><use href="#graph"/></svg>Ver comparativa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="experimentos">
+      <div class="row section-heading">
+        <h2 class="ornament">Experimentos</h2>
+        <div class="filters" role="group" aria-label="Filtrar por asistente">
+          <button aria-pressed="true" data-filter="todos">Todos</button>
+          <button aria-pressed="false" data-filter="chatgpt"><img src="assets/openai.svg" alt="">ChatGPT</button>
+          <button aria-pressed="false" data-filter="gemini"><img src="assets/googlegemini.svg" alt="">Gemini</button>
+        </div>
+      </div>
+      <div class="cards">
+        <a href="#debil" data-model="chatgpt">
+          <div class="art"><img src="assets/exp-0.webp" alt=""><span>Exp. 01</span></div>
+          <h3>Prompt débil</h3><span>ChatGPT</span><svg><use href="#link"/></svg>
+        </a>
+        <a href="#estructurado" data-model="chatgpt">
+          <div class="art"><img src="assets/exp-1.webp" alt=""><span>Exp. 02</span></div>
+          <h3>Prompt estructurado</h3><span>ChatGPT</span><svg><use href="#link"/></svg>
+        </a>
+        <a href="#meta" data-model="chatgpt">
+          <div class="art"><img src="assets/exp-2.webp" alt=""><span>Exp. 03</span></div>
+          <h3>Meta-prompt</h3><span>ChatGPT</span><svg><use href="#link"/></svg>
+        </a>
+        <a href="#gemini" data-model="gemini">
+          <div class="art"><img src="assets/exp-3.webp" alt=""><span>Exp. 04</span></div>
+          <h3>Otro asistente</h3><span>Gemini</span><svg><use href="#link"/></svg>
+        </a>
+      </div>
+      <p class="note">Modelos indicados por el grupo · ChatGPT (GPT 6.2 Instantánea) y Gemini (Gemini 4 Hydrogen Bajo).</p>
+      <article id="debil" tabindex="-1">
+        <div class="kicker">01 · ChatGPT</div>
+        <h3>Prompt débil</h3>
+        <div class="prompt" data-text="debil"></div>
+        <details><summary>Respuesta original de ChatGPT</summary>
+          <div class="transcript" data-text="respuesta1"></div>
+          <p>El mapa del cuarto apartado se conserva en la <a href="01-prompt-debil.pdf#page=4">página 4 del PDF</a>.</p>
+        </details>
+        <div class="resources">
+          <a href="01-prompt-debil.pdf">Original · PDF</a>
+          <a href="https://chatgpt.com/share/6b0f1f6d-e768-83eb-87b4-17289d5ff8fb">Conversación</a>
+        </div>
+        <div class="analysis">
+          <h4>Análisis del grupo</h4>
+          <p>ChatGPT eligió <b>60 minutos y cinco partes</b> de dos puntos cada una. La suma da 10, pero faltan 30 minutos y sobran dos partes. El prompt fija curso y tema, sin indicar tiempo ni estructura. El asistente completó esos huecos con un test, conceptos, preguntas cortas, un mapa y un desarrollo. Incumplió las dos restricciones.</p>
+        </div>
+      </article>
+      <article id="estructurado" tabindex="-1">
+        <div class="kicker">02 · ChatGPT</div>
+        <h3>Prompt estructurado</h3>
+        <div class="prompt" data-text="estructurado"></div>
+        <details><summary>Respuesta original de ChatGPT</summary>
+          <div class="transcript" data-text="respuesta2"></div>
+        </details>
+        <div class="resources">
+          <a href="02-prompt-estructurado.pdf">Original · PDF</a>
+          <a href="Examen_Reyes_Catolicos_EBAU.pdf">Examen · PDF</a>
+          <a href="https://chatgpt.com/share/6b0f228b-dcc4-83eb-8a04-0d10f9317b8c">Conversación</a>
+        </div>
+        <div class="analysis">
+          <h4>Análisis del grupo · Técnica RTF</h4>
+          <dl class="rtf">
+            <div><dt>Rol</dt><dd>Profesor de Historia de 2.º de Bachillerato.</dd></div>
+            <div><dt>Tarea</dt><dd>Crear un examen sobre los Reyes Católicos.</dd></div>
+            <div><dt>Formato</dt><dd>Simulacro EBAU en PDF, dividido en tres partes.</dd></div>
+          </dl>
+          <p>El grupo pidió un máximo de 90 minutos y más peso para el desarrollo. El PDF asigna <b>15 minutos y 2 puntos</b> al test, <b>60 minutos y 6 puntos</b> al desarrollo y <b>15 minutos y 2 puntos</b> al verdadero o falso. Son exactamente tres partes, 90 minutos y 10 puntos. El alumnado elige dos temas de tres y corrige las afirmaciones falsas. Se puede imprimir sin revelar las respuestas.</p>
+        </div>
+      </article>
+      <article id="meta" tabindex="-1">
+        <div class="kicker">03 · ChatGPT</div>
+        <h3>Meta-prompt</h3>
+        <p>Esta vez ChatGPT redactó el prompt después de preguntar al grupo. La palabra «hacer» dejó abierta una duda decisiva. ¿Había que diseñar la prueba o contestarla?</p>
+        <ol class="timeline">
+          <li><h4>Solicitud inicial</h4><div class="prompt" data-text="inicial"></div></li>
+          <li><h4>Las ocho preguntas de ChatGPT</h4>
+            <details><summary>Leer preguntas originales</summary><div class="transcript" data-text="preguntas"></div></details>
+          </li>
+          <li><h4>Respuestas del grupo</h4><div class="prompt" data-text="grupo" data-label="Respuesta del grupo"></div></li>
+          <li><h4>Petición del mejor prompt</h4><div class="prompt" data-text="peticion"></div></li>
+          <li><h4>Prompt generado</h4>
+            <p>ChatGPT escribió «Resuelve el examen que te proporcionaré». Eso presuponía disponer de los enunciados.</p>
+            <details><summary>Leer el prompt generado por ChatGPT</summary><div class="prompt" data-text="generado" data-label="Prompt generado"></div></details>
+          </li>
+          <li><h4>Dos intentos fallidos</h4>
+            <p>Al copiarlo, ChatGPT pidió las fotografías o preguntas del examen. El grupo retiró el párrafo sobre las fotografías. El asistente volvió a pedir los enunciados porque se mantenía el verbo «Resuelve».</p>
+            <details><summary>Ver las dos respuestas</summary><div class="transcript" data-text="intentos"></div></details>
+          </li>
+          <li><h4>Corrección del grupo</h4>
+            <p>Al principio del texto se añadió «Genera un examen con estas caracteristicas». Se mantuvo la frase que pedía resolverlo.</p>
+            <details><summary>Leer el prompt final completo</summary><div class="prompt" data-text="final" data-label="Prompt corregido"></div></details>
+          </li>
+          <li><h4>Resultado definitivo</h4>
+            <details><summary>Respuesta original de ChatGPT</summary>
+              <p>Transcripción de las páginas 13–21. Los controles se muestran como texto. Las soluciones desplegadas se recogen en el solucionario independiente.</p>
+              <div class="transcript" data-text="respuesta3"></div>
+            </details>
+          </li>
+        </ol>
+        <div class="resources">
+          <a href="03-meta-prompt-chatgpt.pdf">Proceso completo · PDF</a>
+          <a href="SOLUCIONARIO.pdf">Solucionario · PDF</a>
+          <a href="https://chatgpt.com/share/6b0f262e-ca24-83ed-94c7-63049d133be8">Conversación</a>
+        </div>
+        <div class="analysis">
+          <h4>Análisis del grupo</h4>
+          <p>El examen tiene <b>90 minutos y tres bloques</b> que suman 10 puntos. Desarrollo vale 6, test 2 y verdadero o falso 2. El solucionario figura aparte. El original muestra corrección interactiva, respuestas desplegables y una calculadora. Son útiles al estudiar, pero complican la impresión. Aunque acertó con el tiempo, el texto final nunca fija los 90 minutos.</p>
+        </div>
+      </article>
+      <article id="gemini" tabindex="-1">
+        <div class="kicker">04 · Gemini</div>
+        <h3>Otro asistente</h3>
+        <p>Para comparar los asistentes, el grupo llevó a Gemini el mismo prompt corregido del tercer experimento.</p>
+        <details><summary>Leer el prompt final completo</summary><div class="prompt" data-text="final" data-label="Prompt corregido"></div></details>
+        <details><summary>Respuesta original de Gemini</summary><div class="transcript" data-text="respuesta4"></div></details>
+        <div class="resources">
+          <a href="04-meta-prompt-gemini.pdf">Original · PDF</a>
+          <a href="https://share.gemini.google/jdYHE70MLLye">Conversación</a>
+        </div>
+        <div class="analysis">
+          <h4>Análisis del grupo</h4>
+          <p>Gemini separó <b>tres preguntas de test, tres de verdadero o falso y dos de desarrollo</b>. Incluyó soluciones y justificaciones junto a las preguntas. Sirve para repasar, pero antes de repartir el examen habría que retirarlas. Falta la duración y tampoco se asignan puntos. El 10/10 de la introducción expresa una aspiración. ChatGPT sí repartió los puntos y separó el solucionario.</p>
+          <p>El segundo desarrollo mezcla la recuperación de dos condados con las campañas en Italia. La <a href="#verificacion">verificación histórica</a> contrasta ambos hechos.</p>
+        </div>
+      </article>
+    </section>
+    <section class="dark" id="comparativa">
+      <div class="wrap section">
+        <div class="kicker">05 · Evaluación propia</div>
+        <h2>Comparativa de resultados</h2>
+        <p>La rúbrica valora cada respuesta sobre 20. Es una evaluación del grupo, provisional hasta terminar la revisión histórica. El profesor no ha asignado estas notas.</p>
+        <div class="chart-head row">
+          <h3 id="chartTitle">Puntuación por experimento</h3>
+          <select aria-label="Métrica del gráfico" id="metric">
+            <option value="5">Total de la rúbrica</option>
+            <option value="1">Adecuación académica</option>
+            <option value="2">Restricciones</option>
+            <option value="3">Calidad y utilidad</option>
+            <option value="4">Rigor histórico</option>
+            <option value="6">Duración en minutos</option>
+          </select>
+        </div>
+        <div class="chart" role="group" aria-labelledby="chartTitle" aria-live="polite"></div>
+        <div class="table-wrap" role="region" aria-label="Tabla comparativa, desplazable en horizontal" tabindex="0">
+          <table>
+            <caption>Rúbrica y características de los exámenes</caption>
+            <thead><tr><th scope="col">Experimento</th><th scope="col">Adecuación académica</th><th scope="col">Restricciones</th><th scope="col">Calidad y utilidad</th><th scope="col">Rigor histórico</th><th scope="col">Total / 20</th><th scope="col">Minutos</th><th scope="col">Partes</th><th scope="col">Puntos del examen</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Prompt débil</th><td>5</td><td>2</td><td>4</td><td>4</td><td>15</td><td>60</td><td>5</td><td>10</td></tr>
+              <tr><th scope="row">Prompt estructurado</th><td>5</td><td>5</td><td>5</td><td>5</td><td>20</td><td>90</td><td>3</td><td>10</td></tr>
+              <tr><th scope="row">Meta-prompt ChatGPT</th><td>5</td><td>5</td><td>4</td><td>5</td><td>19</td><td>90</td><td>3</td><td>10</td></tr>
+              <tr><th scope="row">Gemini</th><td>5</td><td>3</td><td>3</td><td>3</td><td>14</td><td>Sin indicar</td><td>3</td><td>Sin indicar</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scale">1 · Muy deficiente &nbsp; / &nbsp; 2 · Insuficiente &nbsp; / &nbsp; 3 · Aceptable &nbsp; / &nbsp; 4 · Bueno &nbsp; / &nbsp; 5 · Excelente</p>
+        <details open><summary>Justificación de las puntuaciones</summary>
+          <p>Los cuatro reciben 5 en adecuación porque trabajan el temario, el vocabulario y las destrezas de 2.º de Bachillerato. La diferencia aparece al intentar usar las pruebas en clase.</p>
+          <ul>
+            <li><b>Débil · 15.</b> El 2 refleja los dos incumplimientos. La variedad y el reparto coherente de puntos justifican el 4 en utilidad. El mapa sin referencia visible en la captura limita la comprobación del contexto histórico (4).</li>
+            <li><b>Estructurado · 20.</b> Cumple ambas condiciones y viene listo para imprimir. Distingue la conquista y la incorporación de Navarra y plantea la diferencia entre unión dinástica y fusión jurídica. Obtiene 5 en los tres criterios restantes.</li>
+            <li><b>Meta-prompt · 19.</b> Tiempo y estructura correctos (5). Los intentos fallidos y la presentación compleja restan utilidad (4). El solucionario distingue la diplomacia de 1493 de las campañas italianas (5 en rigor).</li>
+            <li><b>Gemini · 14.</b> Las tres partes sin tiempo asignado justifican un 3 en restricciones. Las respuestas intercaladas y la ausencia de puntuación dejan la utilidad en 3. La atribución incorrecta al Gran Capitán reduce el rigor a 3.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <section id="verificacion" class="wrap section">
+      <div class="kicker">06 · Contraste de fuentes</div>
+      <h2>Verificación histórica</h2>
+      <p>Comparamos tres afirmaciones con pasajes de <cite>The History of the Reign of Ferdinand and Isabella the Catholic</cite>, de William H. Prescott. Los enlaces señalan las líneas de la edición digital de Project Gutenberg conservada en GITenberg. Si GitHub no muestra el archivo por su tamaño, consulta el extracto o abre el archivo en modo Raw.</p>
+      <div class="checks">
+        <div>
+          <span>Confirmado</span><h3>Unión dinástica</h3>
+          <p>El solucionario (p. 1) y Gemini (parte II, 1) distinguen la unión de las coronas de una fusión jurídica. En 1479 los monarcas reunieron las coronas y conservaron instituciones diferenciadas. Prescott describe por separado la convocatoria de Cortes en Aragón y en Castilla.</p>
+          <a href="https://github.com/GITenberg/The-History-of-the-Reign-of-Ferdinand-and-Isabella-the-Catholic-Volume-1_6918/blob/master/6918-8.txt#L8585-L8589">Prescott, I · Las coronas</a>
+          <a href="https://github.com/GITenberg/The-History-of-the-Reign-of-Ferdinand-and-Isabella-the-Catholic-Volume-3_6968/blob/master/6968-8.txt#L13875-L13891">Prescott, III · Las Cortes</a>
+          <details class="quote"><summary>Leer cita de Prescott</summary><blockquote lang="en">Thus the two crowns of Aragon and Castile, after a separation of more than four centuries, became indissolubly united […]<br><br>He convened them as rarely as possible in Aragon, [33] and when he did, omitted no effort to influence their deliberations. [34] He anticipated, perhaps, similar difficulties in Castile […]</blockquote></details>
+        </div>
+        <div>
+          <span>Confirmado</span><h3>Las 370 leguas</h3>
+          <p>El bloque C, pregunta 6, de ChatGPT y el test de Gemini sitúan la demarcación al oeste de Cabo Verde. El Tratado de Tordesillas del 7 de junio de 1494 fijó la línea a 370 leguas de las islas. Prescott distingue esa distancia de las 100 leguas anteriores.</p>
+          <a href="https://github.com/GITenberg/The-History-of-the-Reign-of-Ferdinand-and-Isabella-the-Catholic-Volume-2_6967/blob/master/6967-8.txt#L5453-L5464">Prescott, II · Tordesillas</a>
+          <details class="quote"><summary>Leer cita de Prescott</summary><blockquote lang="en">[…] instead of one hundred, it should be removed three hundred and seventy leagues west of the Cape de Verd islands […]</blockquote></details>
+        </div>
+        <div>
+          <span class="error">Corrección</span><h3>El Gran Capitán</h3>
+          <p>Gemini (p. 8) atribuye a sus campañas la recuperación del Rosellón y la Cerdaña. El Tratado de Barcelona de 1493 estipuló la restitución de esos territorios a Aragón. Las campañas de Gonzalo Fernández de Córdoba contribuyeron al dominio de Nápoles, como muestra la toma de Gaeta en 1504.</p>
+          <a href="https://github.com/GITenberg/The-History-of-the-Reign-of-Ferdinand-and-Isabella-the-Catholic-Volume-2_6967/blob/master/6967-8.txt#L8335-L8356">Prescott, II · Barcelona</a>
+          <a href="https://github.com/GITenberg/The-History-of-the-Reign-of-Ferdinand-and-Isabella-the-Catholic-Volume-3_6968/blob/master/6968-8.txt#L4763-L4768">Prescott, III · Gaeta</a>
+          <details class="quote"><summary>Leer cita de Prescott</summary><blockquote lang="en">It was finally stipulated that Roussillon and Cerdagne should be restored to Aragon […]<br><br>On the 3d of January, 1504, Gonsalvo made his entry into Gaeta; and the thunders of his ordnance, now for the first time heard from its battlements, announced that this strong key to the dominions of Naples had passed into the hands of Aragon.</blockquote></details>
+        </div>
+      </div>
+      <div id="grupo">
+        <div class="kicker">07 · Grupo 1</div>
+        <h2>Cinco datos bajo revisión</h2>
+        <p>Partimos del test del meta-prompt y de su solucionario. Consultamos la <a href="https://github.com/lxs602/1911-and-1922-Encyclopaedia-Britannica">Encyclopædia Britannica, 11.ª edición (1911)</a>. La edición es antigua y sus fechas no siempre coinciden con la historia de Prescott. En esos casos dejamos abierta la revisión con un manual actual.</p>
+        <dl class="facts">
+          <div><dt>1469</dt><dd><h3>Matrimonio de Isabel y Fernando · Test 1</h3>La entrada «Spain» fecha en 1469 el matrimonio. El año 1479 corresponde a la sucesión aragonesa. <a href="https://github.com/thiscouldbebetter/Books-Encyclopedia_Britannica/blob/master/Volumes/Volume_25.txt#L112658-L112660">Vol. XXV, p. 548</a>.<details class="quote"><summary>Consultar el texto en inglés</summary><blockquote lang="en">[…] his sister Isabella claimed the succession, and married her cousin, Ferdinand of Aragon, son of John I., in 1469 in defiance of her brother.</blockquote></details></dd></div>
+          <div><dt>1479</dt><dd><h3>Tratado de Alcáçovas · Test 2</h3>«Canary Islands» confirma el año del acuerdo entre Portugal y Castilla al describir la soberanía sobre Canarias. <a href="https://github.com/GITenberg/Encyclopaedia-Britannica-11th-Edition-Volume-5-Slice-2-Camorra--to--Cape-Colony-_33052/blob/master/33052.txt#L7735-L7737">Vol. V, p. 174</a>.<details class="quote"><summary>Consultar el texto en inglés</summary><blockquote lang="en">In 1479 the sovereignty of Ferdinand and Isabella over the Canaries was established by the treaty of Alcacova, between Portugal and Castile.</blockquote></details></dd></div>
+          <div><dt>1478</dt><dd><h3>Sixto IV y la Inquisición · Test 6</h3><a href="https://github.com/GITenberg/The-History-of-the-Reign-of-Ferdinand-and-Isabella-the-Catholic-Volume-1_6918/blob/master/6918-8.txt#L10678-L10684">Prescott, I</a> fecha la bula de autorización el 1 de noviembre de 1478. «Torquemada, Thomas» también menciona a Sixto IV, pero sitúa en 1479 una autorización para nombrar inquisidores en Sevilla (vol. XXVII, p. 59). <b>Pendiente de aclarar la diferencia de fechas.</b><details class="quote"><summary>Consultar el texto en inglés</summary><blockquote lang="en"><cite>Prescott, I</cite> · […] expedited a bull bearing date November 1st, 1478, authorizing them to appoint two or three ecclesiastics, inquisitors for the detection and suppression of heresy throughout their dominions.<br><br><cite>Britannica, XXVII</cite> · […] in 1479 a papal bull authorized the appointment by the Spanish sovereigns of two inquisitors at Seville […]</blockquote></details></dd></div>
+          <div><dt>Boabdil</dt><dd><h3>Último soberano nazarí de Granada · Test 5</h3>La entrada «Boabdil» lo identifica como último rey musulmán de Granada y relata la rendición de la ciudad. <a href="https://github.com/GITenberg/Encyclopaedia-Britannica-11th-Edition-Volume-4-Slice-1-Bisharin--to--Bohea-_33550/blob/master/33550.txt#L14216-L14229">Vol. IV, p. 94</a>.<details class="quote"><summary>Consultar el texto en inglés</summary><blockquote lang="en">BOABDIL (a corruption of the name Abu Abdullah), the last Moorish king of Granada […]</blockquote></details></dd></div>
+          <div><dt>1515</dt><dd><h3>Incorporación de Navarra a Castilla · Test 8</h3><a href="https://github.com/GITenberg/The-History-of-the-Reign-of-Ferdinand-and-Isabella-the-Catholic-Volume-3_6968/blob/master/6968-8.txt#L11194-L11199">Prescott, III</a> distingue el acto de las Cortes de Burgos de 1515 de la conquista de 1512. «Navarre» sitúa la anexión final en 1516 (vol. XIX, p. 282). <b>Pendiente de cotejo en un manual actual.</b><details class="quote"><summary>Consultar el texto en inglés</summary><blockquote lang="en"><cite>Prescott, III</cite> · On the 15th of June, 1515, the Catholic monarch by a solemn act in cortes, held at Burgos, incorporated his new conquests into the kingdom of Castile.<br><br><cite>Britannica, XIX</cite> · In 1516 Spanish Navarre was finally annexed by Ferdinand the Catholic.</blockquote></details></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section id="conclusion" class="dark">
+      <div class="wrap section">
+        <div class="kicker">Balance del laboratorio</div>
+        <h2>Conclusión</h2>
+        <p>El prompt débil obtuvo 15/20. ChatGPT propuso cinco partes y 60 minutos. Al precisar el rol, la tarea, el formato y las restricciones, el estructurado alcanzó 20/20 y produjo un examen listo para imprimir.</p>
+        <p>El meta-prompt logró 19/20. Añadió un solucionario, pero hubo que corregir la petición porque pedía resolver un examen existente. Con el mismo texto final, Gemini obtuvo 14/20. Omitió la duración y la puntuación y atribuyó al Gran Capitán una recuperación territorial acordada por tratado.</p>
+        <p>En estas cuatro pruebas, el prompt estructurado fue el más eficaz. Importó más explicitar los requisitos que alargar las instrucciones. La comparación con fuentes históricas muestra por qué conviene comprobar incluso las respuestas que prometen rigor.</p>
+      </div>
+    </section>
+    <section id="uso" class="wrap section">
+      <div class="kicker">Transparencia</div>
+      <h2>Uso de IA</h2>
+      <p><b>ChatGPT</b> intervino en los tres primeros experimentos y en el análisis y preparación de la documentación. El grupo corrigió la petición de resolver el examen y usó <b>Gemini</b> para comparar el resultado con el mismo texto.</p>
+      <p><b>Codex Web</b> desarrolló y probó la página, transcribió los registros y contrastó las afirmaciones con ediciones digitalizadas. Las ilustraciones se generaron con IA para esta web y son recreaciones artísticas. El diseño separa la evidencia de los comentarios posteriores y mantiene el error de Gemini en su respuesta.</p>
+      <details>
+        <summary>Documentación, decisiones y límites</summary>
+        <p>Los seis PDF aportados se mantienen intactos. Las transcripciones adaptan saltos de línea, tablas y viñetas para su lectura en pantalla. El registro visual completo está en los PDF. No se repitieron los experimentos. Los enlaces a chats proceden del grupo y no se pudieron comprobar desde la red de desarrollo.</p>
+        <p>El grupo no ha indicado el equipo del aula. Los documentos no acreditan el reloj y la fecha del sistema. Quedan pendientes la revisión individual del texto y la validación en clase antes de la entrega.</p>
+        <div class="resources">
+          <a href="https://github.com/mosqueteroweb/IAconceptos/blob/main/docs/practicas/practica-13.md">Enunciado oficial</a>
+          <a href="https://github.com/mosqueteroweb/IAconceptos/blob/main/docs/practicas/segunda-parte.md">Normas comunes</a>
+          <a href="PROMPT.md">Prompt de desarrollo</a>
+          <a href="README.md">Fuentes y créditos</a>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="dark"><div class="wrap row"><span>Ampliación de Sistemas Informáticos · 2.º DAM</span><a href="#inicio">Volver al inicio <svg><use href="#arrow"/></svg></a></div>
+  <a class="top" href="#inicio" aria-label="Volver al inicio" hidden><svg><use href="#arrow"/></svg></a>
+  </footer>
+  <div role="status" class="sr"></div>
+</body>
+</html>
